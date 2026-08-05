@@ -1,4 +1,6 @@
 // ===== CONFIG =====
+// Placeholder WhatsApp number (digits only, no leading +). Replace with the real business number before going live.
+const WHATSAPP_NUMBER = '10000000000';
 
 // ===== PRODUCTS =====
 const PRODUCTS = [
@@ -29,15 +31,16 @@ function renderProducts(filter) {
     const card = document.createElement('article');
     card.className = 'product-card';
     card.dataset.id = product.id;
+    const orderHref = buildWhatsAppLink(productInquiryMessage(product));
     card.innerHTML = `
-      <div class="product-card__swatch" style="background:${product.swatch}"></div>
+      <div class="product-card__swatch" style="--swatch-color:${product.swatch}"></div>
       <div class="product-card__body">
         <h3>${product.name}</h3>
         <p class="product-card__material">${product.material}</p>
         <p class="product-card__price">${formatPrice(product.price)}</p>
         <div class="product-card__actions">
           <button type="button" class="btn btn--outline product-card__view" data-id="${product.id}">View Details</button>
-          <a class="btn btn--whatsapp product-card__order" href="#" data-id="${product.id}">Order on WhatsApp</a>
+          <a class="btn btn--whatsapp product-card__order" href="${orderHref}" target="_blank" rel="noopener" data-id="${product.id}">Order on WhatsApp</a>
         </div>
       </div>
     `;
@@ -79,8 +82,53 @@ function initCatalog() {
 }
 
 // ===== WHATSAPP LINKS =====
+function buildWhatsAppLink(message) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+function productInquiryMessage(product) {
+  return `Hi! I'm interested in the ${product.name} (${formatPrice(product.price)}). Is it available?`;
+}
+
+function initWhatsAppLinks() {
+  const genericMessage = "Hi! I'd like to know more about your bedsheet collections.";
+
+  const floating = document.getElementById('floatingWhatsApp');
+  floating.href = buildWhatsAppLink(genericMessage);
+  floating.target = '_blank';
+  floating.rel = 'noopener';
+
+  const heroCta = document.getElementById('heroWhatsAppCta');
+  heroCta.href = buildWhatsAppLink(genericMessage);
+}
 
 // ===== LIGHTBOX =====
+function openLightbox(product) {
+  document.getElementById('lightboxSwatch').style.setProperty('--swatch-color', product.swatch);
+  document.getElementById('lightboxName').textContent = product.name;
+  document.getElementById('lightboxMaterial').textContent = product.material;
+  document.getElementById('lightboxDescription').textContent = product.description;
+  document.getElementById('lightboxPrice').textContent = formatPrice(product.price);
+
+  const orderLink = document.getElementById('lightboxWhatsApp');
+  orderLink.href = buildWhatsAppLink(productInquiryMessage(product));
+
+  document.getElementById('lightbox').hidden = false;
+  document.body.classList.add('no-scroll');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').hidden = true;
+  document.body.classList.remove('no-scroll');
+}
+
+function initLightbox() {
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxOverlay').addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+}
 
 // ===== NAV =====
 function initNavScroll() {
@@ -90,10 +138,53 @@ function initNavScroll() {
   });
 }
 
+function initMobileNav() {
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+
+  toggle.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  links.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
 // ===== SCROLL REVEAL =====
+function initScrollReveal() {
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealEls.forEach(el => observer.observe(el));
+}
+
+function initHeroParallax() {
+  const heroBg = document.querySelector('.hero__bg');
+  window.addEventListener('scroll', () => {
+    const offset = window.scrollY * 0.3;
+    heroBg.style.transform = `translateY(${offset}px)`;
+  });
+}
 
 // ===== INIT =====
 document.addEventListener('DOMContentLoaded', () => {
   initNavScroll();
   initCatalog();
+  initWhatsAppLinks();
+  initLightbox();
+  initMobileNav();
+  initScrollReveal();
+  initHeroParallax();
 });
