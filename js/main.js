@@ -1,24 +1,25 @@
 // ===== CONFIG =====
-// Placeholder WhatsApp number (digits only, no leading +). Replace with the real business number before going live.
-const WHATSAPP_NUMBER = '10000000000';
+// Placeholder Pakistani WhatsApp number (digits only, no leading +, country code 92). Replace with the real business number before going live.
+const WHATSAPP_NUMBER = '923000000000';
 
 // ===== PRODUCTS =====
+// All prices in PKR. Regular price 1500, on sale at 1300. Every set includes 1 bedsheet + 2 pillow covers.
 const PRODUCTS = [
-  { id: 'cotton-ivory', name: 'Egyptian Cotton Sateen — Ivory', category: 'cotton', price: 129, material: '100% Egyptian Cotton Sateen, 400 Thread Count', description: 'Silky-smooth sateen weave in a warm ivory tone, finished with a subtle sheen.', swatch: '#F3EEE4' },
-  { id: 'cotton-blush', name: 'Egyptian Cotton Sateen — Blush', category: 'cotton', price: 129, material: '100% Egyptian Cotton Sateen, 400 Thread Count', description: 'A soft, romantic blush hue in our signature breathable sateen weave.', swatch: '#E8C4C0' },
-  { id: 'cotton-slate', name: 'Egyptian Cotton Sateen — Slate', category: 'cotton', price: 129, material: '100% Egyptian Cotton Sateen, 400 Thread Count', description: 'A modern charcoal-grey sateen with a crisp, cool hand-feel.', swatch: '#6B7280' },
-  { id: 'cotton-white', name: 'Egyptian Cotton Sateen — Classic White', category: 'cotton', price: 129, material: '100% Egyptian Cotton Sateen, 400 Thread Count', description: 'Timeless bright white, hotel-crisp and endlessly versatile.', swatch: '#FAF8F5' },
-  { id: 'linen-sage', name: 'Pure Linen — Sage', category: 'linen', price: 159, material: '100% European Flax Linen', description: 'Breathable stonewashed linen in a muted sage that softens beautifully over time.', swatch: '#A8B79A' },
-  { id: 'linen-oat', name: 'Pure Linen — Oat', category: 'linen', price: 159, material: '100% European Flax Linen', description: 'A warm, neutral oat tone with a relaxed, textural linen weave.', swatch: '#D9CBB3' },
-  { id: 'linen-charcoal', name: 'Pure Linen — Charcoal', category: 'linen', price: 159, material: '100% European Flax Linen', description: 'Deep charcoal linen with a matte, textural finish.', swatch: '#3A3A3A' },
-  { id: 'linen-terracotta', name: 'Pure Linen — Terracotta', category: 'linen', price: 159, material: '100% European Flax Linen', description: 'An earthy terracotta shade that brings warmth to any bedroom.', swatch: '#C1694F' },
-  { id: 'silk-charcoal', name: 'Silk-Blend Sateen — Charcoal', category: 'silk', price: 219, material: '60% Silk / 40% Cotton Blend', description: 'A luxuriously smooth silk-cotton blend with a subtle, lustrous drape.', swatch: '#2E2A2A' },
-  { id: 'silk-ivory', name: 'Silk-Blend Sateen — Ivory', category: 'silk', price: 219, material: '60% Silk / 40% Cotton Blend', description: 'An indulgent ivory silk-blend set for a five-star finish at home.', swatch: '#F3EEE4' },
+  { id: 'mocha-embroidered', name: 'Mocha Embroidered Bedsheet', category: 'neutral', price: 1300, originalPrice: 1500, material: '1 Bedsheet + 2 Pillow Covers', description: 'Warm mocha-taupe bedsheet with a delicate hand-stitched embroidered center panel and pinstripe border detailing.', image: 'assets/images/mocha-embroidered.jpeg' },
+  { id: 'navy-palm-leaf', name: 'Navy Palm Leaf Print Bedsheet', category: 'blue', price: 1300, originalPrice: 1500, material: '1 Bedsheet + 2 Pillow Covers', description: 'Crisp white base with a bold navy palm-leaf print border and an embroidered navy center panel.', image: 'assets/images/navy-palm-leaf.jpeg' },
+  { id: 'sage-floral', name: 'Sage Green Floral Bedsheet', category: 'bold', price: 1300, originalPrice: 1500, material: '1 Bedsheet + 2 Pillow Covers', description: 'Soft sage green with an all-over floral print border and a hand-embroidered center panel.', image: 'assets/images/sage-floral.jpeg' },
+  { id: 'dusty-blue-floral', name: 'Dusty Blue Floral Bedsheet', category: 'blue', price: 1300, originalPrice: 1500, material: '1 Bedsheet + 2 Pillow Covers', description: 'Dusty blue floral border with a striped white base and an embroidered white center panel.', image: 'assets/images/dusty-blue-floral.jpeg' },
+  { id: 'navy-plaid', name: 'Navy Plaid Check Bedsheet', category: 'blue', price: 1300, originalPrice: 1500, material: '1 Bedsheet + 2 Pillow Covers', description: 'Classic navy and beige plaid check paired with a richly embroidered navy floral center.', image: 'assets/images/navy-plaid.jpeg' },
+  { id: 'denim-pebble', name: 'Denim Blue Pebble Print Bedsheet', category: 'blue', price: 1300, originalPrice: 1500, material: '1 Bedsheet + 2 Pillow Covers', description: 'Deep denim blue with a subtle pebble-mosaic print border and an embroidered center panel.', image: 'assets/images/denim-pebble.jpeg' },
+  { id: 'maroon-tartan', name: 'Maroon Tartan Check Bedsheet', category: 'bold', price: 1300, originalPrice: 1500, material: '1 Bedsheet + 2 Pillow Covers', description: 'Rich maroon tartan check paired with a crisp white hand-embroidered center panel.', image: 'assets/images/maroon-tartan.jpeg' },
+  { id: 'navy-trellis', name: 'Navy Diamond Trellis Bedsheet', category: 'blue', price: 1300, originalPrice: 1500, material: '1 Bedsheet + 2 Pillow Covers', description: 'Elegant navy diamond-trellis pattern framing a white hand-embroidered center panel.', image: 'assets/images/navy-trellis.jpeg' },
+  { id: 'cream-floral-border', name: 'Cream Multi-Floral Border Bedsheet', category: 'neutral', price: 1300, originalPrice: 1500, material: '1 Bedsheet + 2 Pillow Covers', description: 'Soft cream base with a vibrant multicolour floral border and an embroidered center panel.', image: 'assets/images/cream-floral.jpeg' },
+  { id: 'charcoal-striped-floral', name: 'Charcoal Striped Floral Bedsheet', category: 'neutral', price: 1300, originalPrice: 1500, material: '1 Bedsheet + 2 Pillow Covers', description: 'Deep charcoal with a fine beige pinstripe border and a delicate embroidered floral center.', image: 'assets/images/charcoal-floral.jpeg' },
 ];
 
 // ===== HELPERS =====
 function formatPrice(price) {
-  return `$${price.toFixed(2)}`;
+  return `Rs. ${price.toLocaleString('en-US')}/-`;
 }
 
 // ===== CATALOG RENDER =====
@@ -33,11 +34,17 @@ function renderProducts(filter) {
     card.dataset.id = product.id;
     const orderHref = buildWhatsAppLink(productInquiryMessage(product));
     card.innerHTML = `
-      <div class="product-card__swatch" style="--swatch-color:${product.swatch}"></div>
+      <div class="product-card__image-wrap">
+        <span class="product-card__badge">Sale</span>
+        <img class="product-card__image" src="${product.image}" alt="${product.name}" loading="lazy" />
+      </div>
       <div class="product-card__body">
         <h3>${product.name}</h3>
         <p class="product-card__material">${product.material}</p>
-        <p class="product-card__price">${formatPrice(product.price)}</p>
+        <p class="product-card__price">
+          <span class="product-card__price-sale">${formatPrice(product.price)}</span>
+          <span class="product-card__price-original">${formatPrice(product.originalPrice)}</span>
+        </p>
         <div class="product-card__actions">
           <button type="button" class="btn btn--outline product-card__view" data-id="${product.id}">View Details</button>
           <a class="btn btn--whatsapp product-card__order" href="${orderHref}" target="_blank" rel="noopener" data-id="${product.id}">Order on WhatsApp</a>
@@ -87,11 +94,11 @@ function buildWhatsAppLink(message) {
 }
 
 function productInquiryMessage(product) {
-  return `Hi! I'm interested in the ${product.name} (${formatPrice(product.price)}). Is it available?`;
+  return `Hi! I'm interested in the ${product.name} (Sale price ${formatPrice(product.price)}, includes 2 pillow covers). Is it available?`;
 }
 
 function initWhatsAppLinks() {
-  const genericMessage = "Hi! I'd like to know more about your bedsheet collections.";
+  const genericMessage = "Hi! I'd like to know more about your bedsheet collections (Rs. 1,300/- sale, includes 2 pillow covers).";
 
   const floating = document.getElementById('floatingWhatsApp');
   floating.href = buildWhatsAppLink(genericMessage);
@@ -104,11 +111,14 @@ function initWhatsAppLinks() {
 
 // ===== LIGHTBOX =====
 function openLightbox(product) {
-  document.getElementById('lightboxSwatch').style.setProperty('--swatch-color', product.swatch);
+  const image = document.getElementById('lightboxImage');
+  image.src = product.image;
+  image.alt = product.name;
   document.getElementById('lightboxName').textContent = product.name;
   document.getElementById('lightboxMaterial').textContent = product.material;
   document.getElementById('lightboxDescription').textContent = product.description;
-  document.getElementById('lightboxPrice').textContent = formatPrice(product.price);
+  document.getElementById('lightboxPriceSale').textContent = formatPrice(product.price);
+  document.getElementById('lightboxPriceOriginal').textContent = formatPrice(product.originalPrice);
 
   const orderLink = document.getElementById('lightboxWhatsApp');
   orderLink.href = buildWhatsAppLink(productInquiryMessage(product));
